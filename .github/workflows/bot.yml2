@@ -5,7 +5,11 @@ on:
 
 jobs:
   send:
-    runs-on: ubuntu-latest
+    runs-on: on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 0 * * *"    # 台灣 08:00
+    - cron: "0 16 * * *"   # 台灣 00:00（隔天）
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
